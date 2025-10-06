@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+class Request:
+  def __init__(self) -> None:
+    self.method: str = ""
+    self.path: list[str] = []
+    self.query: dict = {}
+    self.body: str = ""
+    self.headers: dict = {}
+
+  @classmethod
+  def from_str(cls, data: str) -> Request:
+    lines = data.split("\r\n")
+
+    body = ""
+    headers = {}
+    method, endpoint, _ = lines[0].split(" ")
+
+    if "?" not in endpoint:
+      endpoint += "?"
+    
+    path_string, query_string = endpoint.split("?", 1)
+    path = path_string.split("/")
+    query = {
+      key: value
+      for key, value in (
+        param.split("=", 1)
+        for param in query_string.split("&")
+        if "=" in param
+      )
+    }
+
+    for line in lines[1:]:
+      if line == "": break
+      key, value = line.split(": ", 1)
+      headers[key] = value
+
+    instance = cls()
+    
+    instance.method = method
+    instance.path = path
+    instance.query = query
+    instance.headers = headers
+    instance.body = body
+
+    return instance
+
