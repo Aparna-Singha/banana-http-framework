@@ -1,4 +1,4 @@
-from socket import socket as Socket
+from socket import socket as Socket, timeout as Timeout
 
 from modules.request import Request
 from modules.response import Response
@@ -18,12 +18,15 @@ class Processor:
     data = b""
     chunk_size = 1024
 
-    while True:
-      chunk = conn.recv(chunk_size)
-      data += chunk
+    try:
+      while True:
+        chunk = conn.recv(chunk_size)
+        data += chunk
 
-      if len(chunk) < chunk_size:
-        break
+        if len(chunk) < chunk_size:
+          break
+    except Timeout:
+      pass
 
     return data
 

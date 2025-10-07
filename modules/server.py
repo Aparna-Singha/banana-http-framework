@@ -7,6 +7,8 @@ from socket import (
 )
 
 from modules.processor import Processor
+from modules.response import Response
+from modules.thread_pool import ThreadPool
 from modules.types import Address
 
 class Server:
@@ -19,11 +21,13 @@ class Server:
     processor: Processor, *,
     address: Address = ("127.0.0.1", 8080),
     queue_size: int = 50,
-    max_requests: int = 100
+    max_requests: int = 100,
+    thread_pool: ThreadPool | None = None,
   ) -> None:
     self.processor = processor
     self.address = address
     self.max_requests = max_requests
+    self.thread_pool = thread_pool
 
     self.socket = Socket(AF_INET, SOCK_STREAM)
     self.socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
@@ -37,7 +41,23 @@ class Server:
   def accept(self) -> None:
     conn, addr = self.socket.accept()
     conn.settimeout(30)
-    self.processor.process(conn, addr)
+
+    def handle_connection() -> None:
+      self.processor.process(conn, addr)
+      conn.close()
+    
+    if not self.thread_pool:
+      handle_connection()
+      return
+    
+    submitted = self.thread_pool.submit(handle_connection)
+    if submitted: return
+    
+    resp = Response()
+    resp.status = 503
+    resp.headers["Retry-After"] = "5"
+    resp.body = b"503 Service Unavailable\n"
+    conn.send(resp.generate())
     conn.close()
   
   def serve(self) -> None:

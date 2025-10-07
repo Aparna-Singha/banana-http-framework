@@ -19,12 +19,12 @@
 - [x] Gracefully close sockets on shutdown
 
 ## 🧵 Thread Pool Implementation
-- [ ] Implement `ThreadPool` class
-- [ ] Maintain queue for pending connections
-- [ ] Assign connections to available worker threads
-- [ ] Implement proper synchronization (locks/mutexes)
+- [x] Implement `ThreadPool` class
+- [x] Maintain queue for pending connections
+- [x] Assign connections to available worker threads
+- [x] Implement proper synchronization (locks/mutexes)
 - [ ] Log thread pool status periodically
-- [ ] Return 503 with `Retry-After` if pool saturated
+- [x] Return 503 with `Retry-After` if pool saturated
 
 ## 🌐 HTTP Request Handling
 - [x] Receive raw HTTP requests (<= 8192 bytes)
