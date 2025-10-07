@@ -72,19 +72,19 @@
 ## 🔒 Security Requirements
 - [x]	Block paths containing .., ./, or absolute paths
 - [x]	Ensure resolved paths stay within resources/
-- [ ]	Validate Host header:
+- [x]	Validate Host header:
   - [x]	Return 400 if missing
-  - [ ]	Return 403 if mismatched
-  - [ ]	Return 403 for unauthorized path access
+  - [x]	Return 403 if mismatched
+  - [x]	Return 403 for unauthorized path access
 - [ ]	Log all security violations
 
 ## 🔁 Connection Management
-- [ ]	Support persistent connections (default keep-alive for HTTP/1.1)
-- [ ]	Respect Connection: keep-alive and Connection: close
-- [ ]	Include Keep-Alive: timeout=30, max=100 header
-- [ ]	Timeout idle connections after 30 seconds
-- [ ]	Limit 100 requests per persistent connection
-- [ ]	Close gracefully after timeout or limit
+- [x]	Support persistent connections (default keep-alive for HTTP/1.1)
+- [x]	Respect Connection: keep-alive and Connection: close
+- [x]	Include Keep-Alive: timeout=30, max=100 header
+- [x]	Timeout idle connections after 30 seconds
+- [x]	Limit 100 requests per persistent connection
+- [x]	Close gracefully after timeout or limit
 
 ## 📬 HTTP Response Construction
 - [x]	Include headers:
@@ -93,16 +93,16 @@
   - [x]	Connection
   - [x]	Content-Length
   - [x]	Content-Type
-- [ ]	Implement responses:
+- [x]	Implement responses:
   - [x]	200 OK
-  - [ ]	201 Created
+  - [x]	201 Created
   - [x]	400 Bad Request
-  - [ ]	403 Forbidden
+  - [x]	403 Forbidden
   - [x]	404 Not Found
   - [x]	405 Method Not Allowed
-  - [ ]	415 Unsupported Media Type
-  - [ ]	500 Internal Server Error
-  - [ ]	503 Service Unavailable
+  - [x]	415 Unsupported Media Type
+  - [x]	500 Internal Server Error
+  - [x]	503 Service Unavailable
 - [ ]	Log status code and response size
 
 ## 🧾 Logging System
@@ -133,13 +133,13 @@
 - [ ]	✅ Verify binary integrity (checksum)
 
 ## 📚 Documentation & Submission
-- [ ]	Write README.md with:
-- [ ]	Setup & run instructions
-- [ ]	Thread pool architecture
-- [ ]	Binary handling explanation
-- [ ]	Security features
-- [ ]	Known limitations
-- [ ]	Add test files in resources/
+- [ ]	Write `README.md` with:
+  - [ ]	Setup & run instructions
+  - [ ]	Thread pool architecture
+  - [ ]	Binary handling explanation
+  - [ ]	Security features
+  - [ ]	Known limitations
+- [ ]	Add test files in `resources/`
 - [ ]	Push complete project to GitHub
 - [ ]	Verify directory structure
 - [ ]	Submit GitHub repo link before 10 Oct 2025
