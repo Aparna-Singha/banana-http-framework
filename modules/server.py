@@ -19,9 +19,11 @@ class Server:
     processor: Processor, *,
     address: Address = ("127.0.0.1", 8080),
     queue_size: int = 50,
+    max_requests: int = 100
   ) -> None:
     self.processor = processor
     self.address = address
+    self.max_requests = max_requests
 
     self.socket = Socket(AF_INET, SOCK_STREAM)
     self.socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
@@ -34,14 +36,15 @@ class Server:
   
   def accept(self) -> None:
     conn, addr = self.socket.accept()
+    conn.settimeout(30)
     self.processor.process(conn, addr)
     conn.close()
   
   def serve(self) -> None:
     print(f"Serving: {self.address[0]}:{self.address[1]}")
-    
+
     try:
-      while True:
+      for _ in range(self.max_requests):
         self.accept()
     except KeyboardInterrupt:
       self.close()
