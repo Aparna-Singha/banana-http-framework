@@ -54,11 +54,11 @@
 - [ ] Log GET request, file served, and response size
 
 ## 📤 POST Request Implementation
-- [ ] Validate `Content-Type: application/json`
-- [ ] Parse and validate JSON body
-- [ ] Return `400` for invalid JSON
-- [ ] Save file to `resources/uploads/upload_[timestamp]_[id].json`
-- [ ] Return `201 Created` with JSON response:
+- [x] Validate `Content-Type: application/json`
+- [x] Parse and validate JSON body
+- [x] Return `400` for invalid JSON
+- [x] Save file to `resources/uploads/upload_[timestamp]_[id].json`
+- [x] Return `201 Created` with JSON response:
   ```json
   {
     "status": "success",
@@ -66,7 +66,7 @@
     "filepath": "/uploads/upload_YYYYMMDD_HHMMSS_id.json"
   }
   ```
-- [ ]	Return 415 for non-JSON content
+- [x]	Return 415 for non-JSON content
 - [ ]	Log POST request and created file path
 
 ## 🔒 Security Requirements

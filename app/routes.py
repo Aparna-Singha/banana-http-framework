@@ -1,3 +1,7 @@
+from datetime import datetime
+from random import randint
+from json import loads, dumps
+
 from modules.router import Router
 from modules.request import Request
 from modules.response import Response
@@ -40,6 +44,41 @@ def resource_handler(request: Request, response: Response) -> None:
   response.headers["Content-Type"] = mime_type
   response.headers["Content-Disposition"] = disposition
   response.body = read_file_b(file_path)
+
+@index_router.add_handler("POST", "/upload")
+def upload_handler(request: Request, response: Response) -> None:
+  content_type = request.headers.get("Content-Type", "")
+  if content_type != "application/json":
+    response.status = 415
+    response.body = b"415 Unsupported Media Type\n"
+    return
+  
+  if not request.body:
+    response.status = 400
+    response.body = b"400 Bad Request\n"
+    return
+  
+  timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+  unique_id = randint(1000, 9999)
+  file_path = f"resources/uploads/upload_{timestamp}_{unique_id}.json"
+
+  try:
+    json_data = loads(request.body)
+  except Exception:
+    response.status = 400
+    response.body = b"400 Bad Request\n"
+    return
+
+  with open(file_path, "wb") as f:
+    f.write(dumps(json_data, indent=2).encode())
+  
+  response.status = 201
+  response.headers["Content-Type"] = "application/json"
+  response.body = dumps({
+    "status": "success",
+    "message": "File created successfully",
+    "filepath": f"/uploads/upload_{timestamp}_{unique_id}.json"
+  }).encode()
 
 @index_router.add_handler(missed=True)
 def not_found_handler(request: Request, response: Response) -> None:
