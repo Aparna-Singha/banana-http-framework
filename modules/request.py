@@ -39,8 +39,17 @@ class Request:
       )
     }
 
+    mode = "headers"
+
     for line in lines[1:]:
-      if line == "": break
+      if line == "":
+        mode = "body"
+        continue
+
+      if mode == "body":
+        body += line + "\n"
+        continue
+      
       key, value = line.split(": ", 1)
       headers[key] = value
 

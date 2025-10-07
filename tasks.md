@@ -1,61 +1,61 @@
 # 🧩 Multi-threaded HTTP Server — To-Do Checklist
 
 ## 🏗️ Setup & Configuration
-- [ ] Create `project/` folder structure  
-- [x] Add `resources/` and `resources/uploads/` directories  
-- [x] Add sample HTML, PNG, JPG, and TXT files  
-- [x] Create main server file `server.py`  
-- [ ] Parse command-line arguments:
-  - [ ] Port (default: 8080)
-  - [ ] Host (default: 127.0.0.1)
-  - [ ] Max threads (default: 10)
+- [x] Create `project/` folder structure
+- [x] Add `resources/` and `resources/uploads/` directories
+- [x] Add sample HTML, PNG, JPG, and TXT files
+- [x] Create main server file `server.py`
+- [x] Parse command-line arguments:
+  - [x] Port (default: 8080)
+  - [x] Host (default: 127.0.0.1)
+  - [x] Max threads (default: 10)
 
 ## 🔌 Socket & Server Setup
-- [ ] Initialize TCP socket (`AF_INET`, `SOCK_STREAM`)  
-- [ ] Bind to `(host, port)`  
-- [ ] Enable `SO_REUSEADDR` option  
-- [ ] Start listening with queue size ≥ 50  
-- [ ] Accept client connections in loop  
-- [ ] Gracefully close sockets on shutdown  
+- [x] Initialize TCP socket (`AF_INET`, `SOCK_STREAM`)
+- [x] Bind to `(host, port)`
+- [x] Enable `SO_REUSEADDR` option
+- [x] Start listening with queue size >= 50
+- [x] Accept client connections in loop
+- [x] Gracefully close sockets on shutdown
 
 ## 🧵 Thread Pool Implementation
-- [ ] Implement `ThreadPool` class  
-- [ ] Maintain queue for pending connections  
-- [ ] Assign connections to available worker threads  
-- [ ] Implement proper synchronization (locks/mutexes)  
-- [ ] Log thread pool status periodically  
-- [ ] Return 503 with `Retry-After` if pool saturated  
+- [ ] Implement `ThreadPool` class
+- [ ] Maintain queue for pending connections
+- [ ] Assign connections to available worker threads
+- [ ] Implement proper synchronization (locks/mutexes)
+- [ ] Log thread pool status periodically
+- [ ] Return 503 with `Retry-After` if pool saturated
 
 ## 🌐 HTTP Request Handling
-- [ ] Receive raw HTTP requests (≤ 8192 bytes)  
-- [ ] Parse:
-  - [ ] Method  
-  - [ ] Path  
-  - [ ] Version  
-  - [ ] Headers  
-  - [ ] Body  
-- [ ] Validate request format  
-- [ ] Allow only `GET` and `POST` methods  
-- [ ] Respond with `405 Method Not Allowed` for others  
+- [ ] Receive raw HTTP requests (<= 8192 bytes)
+- [x] Parse:
+  - [x] Method
+  - [x] Path
+  - [x] Version
+  - [x] Headers
+  - [x] Body
+- [ ] Validate request format
+- [ ] Allow only `GET` and `POST` methods
+- [ ] Respond with `405 Method Not Allowed` for others
 
 ## 📄 GET Request Implementation
-- [ ] Sanitize and canonicalize file path  
-- [ ] Validate `Host` header matches server  
-- [ ] Map `/` → `index.html`  
-- [ ] Locate file inside `resources/` directory  
+- [ ] Sanitize and canonicalize file path
+- [ ] Validate `Host` header matches server
+- [ ] Map `/` -> `index.html`
+- [ ] Locate file inside `resources/` directory
 - [ ] Determine correct `Content-Type`:
-  - [ ] `.html` → `text/html; charset=utf-8`
-  - [ ] `.txt`, `.png`, `.jpg`, `.jpeg` → `application/octet-stream`
-- [ ] Add `Content-Disposition` for downloads  
-- [ ] Return `415` for unsupported types  
-- [ ] Return `404` if file not found  
-- [ ] Log GET request, file served, and response size  
+  - [ ] `.html` -> `text/html; charset=utf-8`
+  - [ ] `.txt`, `.png`, `.jpg`, `.jpeg` -> `application/octet-stream`
+- [ ] Add `Content-Disposition` for downloads
+- [ ] Return `415` for unsupported types
+- [ ] Return `404` if file not found
+- [ ] Log GET request, file served, and response size
 
 ## 📤 POST Request Implementation
-- [ ] Validate `Content-Type: application/json`  
-- [ ] Parse and validate JSON body  
-- [ ] Return `400` for invalid JSON  
-- [ ] Save file to `resources/uploads/upload_[timestamp]_[id].json`  
+- [ ] Validate `Content-Type: application/json`
+- [ ] Parse and validate JSON body
+- [ ] Return `400` for invalid JSON
+- [ ] Save file to `resources/uploads/upload_[timestamp]_[id].json`
 - [ ] Return `201 Created` with JSON response:
   ```json
   {
@@ -113,18 +113,18 @@
 - [ ]	Include timestamps and thread IDs
 
 ## 🧪 Testing
-- [ ]	✅ GET / → Serves index.html
-- [ ]	✅ GET /about.html → HTML response
-- [ ]	✅ GET /logo.png → Binary download
-- [ ]	✅ GET /photo.jpg → Binary download
-- [ ]	✅ GET /sample.txt → Binary download
-- [ ]	✅ POST /upload (valid JSON) → File created
-- [ ]	❌ GET /nonexistent.png → 404
-- [ ]	❌ PUT /index.html → 405
-- [ ]	❌ POST /upload (non-JSON) → 415
-- [ ]	❌ Host header mismatch → 403
-- [ ]	❌ Missing Host header → 400
-- [ ]	❌ Path traversal /../etc/passwd → 403
+- [ ]	✅ GET / -> Serves index.html
+- [ ]	✅ GET /about.html -> HTML response
+- [ ]	✅ GET /logo.png -> Binary download
+- [ ]	✅ GET /photo.jpg -> Binary download
+- [ ]	✅ GET /sample.txt -> Binary download
+- [ ]	✅ POST /upload (valid JSON) -> File created
+- [ ]	❌ GET /nonexistent.png -> 404
+- [ ]	❌ PUT /index.html -> 405
+- [ ]	❌ POST /upload (non-JSON) -> 415
+- [ ]	❌ Host header mismatch -> 403
+- [ ]	❌ Missing Host header -> 400
+- [ ]	❌ Path traversal /../etc/passwd -> 403
 - [ ]	✅ Handle 5+ concurrent downloads
 - [ ]	✅ Test large (>1MB) file transfer
 - [ ]	✅ Test queueing when thread pool is full

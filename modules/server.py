@@ -18,7 +18,8 @@ class Server:
   def __init__(
     self,
     processor: Processor, *,
-    address: Address = ("127.0.0.1", 8080)
+    address: Address = ("127.0.0.1", 8080),
+    queue_size: int = 50,
   ) -> None:
     self.processor = processor
     self.address = address
@@ -26,7 +27,7 @@ class Server:
     self.socket = Socket(AF_INET, SOCK_STREAM)
     self.socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
     self.socket.bind(address)
-    self.socket.listen()
+    self.socket.listen(queue_size)
 
   def close(self) -> None:
     self.socket.close()
