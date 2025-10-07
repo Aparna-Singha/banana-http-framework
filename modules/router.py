@@ -44,7 +44,7 @@ class Router:
 
   def add_handler(
     self,
-    method: str,
+    method: str = "GET",
     path: str | None = None, *,
     alias: list[str] = [],
     missed: bool = False,

@@ -27,16 +27,16 @@
 - [ ] Return 503 with `Retry-After` if pool saturated
 
 ## 🌐 HTTP Request Handling
-- [ ] Receive raw HTTP requests (<= 8192 bytes)
+- [x] Receive raw HTTP requests (<= 8192 bytes)
 - [x] Parse:
   - [x] Method
   - [x] Path
   - [x] Version
   - [x] Headers
   - [x] Body
-- [ ] Validate request format
-- [ ] Allow only `GET` and `POST` methods
-- [ ] Respond with `405 Method Not Allowed` for others
+- [x] Validate request format
+- [x] Allow only `GET` and `POST` methods
+- [x] Respond with `405 Method Not Allowed` for others
 
 ## 📄 GET Request Implementation
 - [ ] Sanitize and canonicalize file path

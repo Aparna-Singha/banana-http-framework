@@ -29,8 +29,18 @@ def resource_handler(request: Request, response: Response) -> None:
   response.headers["Content-Type"] = mime_type
   response.body = read_file_b(file_path)
 
-@index_router.add_handler("GET", missed=True)
-def not_found_handler(_: Request, response: Response) -> None:
+@index_router.add_handler(missed=True)
+def not_found_handler(request: Request, response: Response) -> None:
+  if request.method == "":
+    response.status = 400
+    response.body = b"400 Bad Request\n"
+    return
+  
+  if request.method not in ["GET", "POST"]:
+    response.status = 405
+    response.body = b"405 Method Not Allowed\n"
+    return
+  
   response.status = 404
   response.body = b"404 Not Found\n"
 

@@ -16,7 +16,7 @@ class Request:
     body = ""
     headers = {}
 
-    if lines[0] == "": return cls()
+    if len(lines[0].split(" ")) < 3: return cls()
     method, endpoint, _ = lines[0].split(" ")
 
     if "?" not in endpoint:
@@ -50,6 +50,9 @@ class Request:
         body += line + "\n"
         continue
       
+      if ": " not in line:
+        return cls()
+
       key, value = line.split(": ", 1)
       headers[key] = value
 
