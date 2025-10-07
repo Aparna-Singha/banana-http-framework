@@ -10,5 +10,5 @@ def read_file_b(path: str) -> bytes:
   
 def resolve_mime_type(filename: str) -> str:
   mime_type, _ = guess_type(filename)
-  return mime_type or "text/plain"
+  return mime_type or "application/octet-stream"
 
