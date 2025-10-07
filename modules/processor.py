@@ -3,12 +3,16 @@ from socket import socket as Socket
 from modules.request import Request
 from modules.response import Response
 from modules.router import Router
-
-Address = tuple[str, int]
+from modules.types import Address, Middleware
 
 class Processor:
-  def __init__(self, index_router: Router) -> None:
+  def __init__(
+    self,
+    index_router: Router, *,
+    middlewares: list[Middleware] = [],
+  ) -> None:
     self.index_router = index_router
+    self.middlewares = middlewares
   
   def get_data(self, conn: Socket) -> bytes:
     data = b""
@@ -23,8 +27,9 @@ class Processor:
 
     return data
 
-  def send_data(self, conn: Socket, data: bytes) -> None:
+  def send_data(self, conn: Socket, response: Response) -> None:
     chunk_size = 1024
+    data = response.generate()
 
     for i in range(0, len(data), chunk_size):
       conn.send(data[i:i+chunk_size])
@@ -39,8 +44,11 @@ class Processor:
     request.headers["Self-Host"] = addr[0]
     request.headers["Self-Port"] = str(addr[1])
 
-    self.index_router.process(request, response)
+    for middleware in self.middlewares:
+      if not middleware(request, response):
+        self.send_data(conn, response)
+        return
 
-    resp_data = response.generate()
-    self.send_data(conn, resp_data)
+    self.index_router.process(request, response)
+    self.send_data(conn, response)
 

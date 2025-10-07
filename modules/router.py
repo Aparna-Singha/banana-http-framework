@@ -1,11 +1,6 @@
-from __future__ import annotations
-from typing import Callable, TypeAlias
-
 from modules.request import Request
 from modules.response import Response
-
-Handler: TypeAlias = Callable[[Request, Response], None]
-HandlerDecorator: TypeAlias = Callable[[Handler], Handler]
+from modules.types import Handler, HandlerDecorator
 
 class Router:
   path: str

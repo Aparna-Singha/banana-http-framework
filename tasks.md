@@ -39,7 +39,7 @@
 - [x] Respond with `405 Method Not Allowed` for others
 
 ## 📄 GET Request Implementation
-- [ ] Sanitize and canonicalize file path
+- [x] Sanitize and canonicalize file path
 - [ ] Validate `Host` header matches server
 - [x] Map `/` -> `index.html`
 - [x] Locate file inside `resources/` directory

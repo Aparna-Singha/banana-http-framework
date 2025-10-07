@@ -7,8 +7,7 @@ from socket import (
 )
 
 from modules.processor import Processor
-
-Address = tuple[str, int]
+from modules.types import Address
 
 class Server:
   socket: Socket
