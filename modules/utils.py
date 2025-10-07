@@ -10,5 +10,8 @@ def read_file_b(path: str) -> bytes:
   
 def resolve_mime_type(filename: str) -> str:
   mime_type, _ = guess_type(filename)
+  if mime_type == "text/html":
+    return "text/html; charset=utf-8"
+  
   return mime_type or "application/octet-stream"
 

@@ -41,11 +41,11 @@
 ## 📄 GET Request Implementation
 - [ ] Sanitize and canonicalize file path
 - [ ] Validate `Host` header matches server
-- [ ] Map `/` -> `index.html`
-- [ ] Locate file inside `resources/` directory
-- [ ] Determine correct `Content-Type`:
-  - [ ] `.html` -> `text/html; charset=utf-8`
-  - [ ] `.txt`, `.png`, `.jpg`, `.jpeg` -> `application/octet-stream`
+- [x] Map `/` -> `index.html`
+- [x] Locate file inside `resources/` directory
+- [x] Determine correct `Content-Type`:
+  - [x] `.html` -> `text/html; charset=utf-8`
+  - [x] `.txt`, `.png`, `.jpg`, `.jpeg` -> `application/octet-stream`
 - [ ] Add `Content-Disposition` for downloads
 - [ ] Return `415` for unsupported types
 - [ ] Return `404` if file not found
@@ -68,12 +68,12 @@
 - [ ]	Log POST request and created file path
 
 ## 🔒 Security Requirements
-- [ ]	Block paths containing .., ./, or absolute paths
-- [ ]	Ensure resolved paths stay within resources/
+- [x]	Block paths containing .., ./, or absolute paths
+- [x]	Ensure resolved paths stay within resources/
 - [ ]	Validate Host header:
-- [ ]	Return 400 if missing
-- [ ]	Return 403 if mismatched
-- [ ]	Return 403 for unauthorized path access
+  - [x]	Return 400 if missing
+  - [ ]	Return 403 if mismatched
+  - [ ]	Return 403 for unauthorized path access
 - [ ]	Log all security violations
 
 ## 🔁 Connection Management
@@ -85,22 +85,22 @@
 - [ ]	Close gracefully after timeout or limit
 
 ## 📬 HTTP Response Construction
-- [ ]	Include headers:
-- [ ]	Date
-- [ ]	Server
-- [ ]	Connection
-- [ ]	Content-Length
-- [ ]	Content-Type
+- [x]	Include headers:
+  - [x]	Date
+  - [x]	Server
+  - [x]	Connection
+  - [x]	Content-Length
+  - [x]	Content-Type
 - [ ]	Implement responses:
-- [ ]	200 OK
-- [ ]	201 Created
-- [ ]	400 Bad Request
-- [ ]	403 Forbidden
-- [ ]	404 Not Found
-- [ ]	405 Method Not Allowed
-- [ ]	415 Unsupported Media Type
-- [ ]	500 Internal Server Error
-- [ ]	503 Service Unavailable
+  - [x]	200 OK
+  - [ ]	201 Created
+  - [x]	400 Bad Request
+  - [ ]	403 Forbidden
+  - [x]	404 Not Found
+  - [x]	405 Method Not Allowed
+  - [ ]	415 Unsupported Media Type
+  - [ ]	500 Internal Server Error
+  - [ ]	503 Service Unavailable
 - [ ]	Log status code and response size
 
 ## 🧾 Logging System
@@ -113,18 +113,18 @@
 - [ ]	Include timestamps and thread IDs
 
 ## 🧪 Testing
-- [ ]	✅ GET / -> Serves index.html
-- [ ]	✅ GET /about.html -> HTML response
-- [ ]	✅ GET /logo.png -> Binary download
-- [ ]	✅ GET /photo.jpg -> Binary download
-- [ ]	✅ GET /sample.txt -> Binary download
+- [x]	✅ GET / -> Serves index.html
+- [x]	✅ GET /about.html -> HTML response
+- [x]	✅ GET /logo.png -> Binary download
+- [x]	✅ GET /photo.jpg -> Binary download
+- [x]	✅ GET /sample.txt -> Binary download
 - [ ]	✅ POST /upload (valid JSON) -> File created
-- [ ]	❌ GET /nonexistent.png -> 404
-- [ ]	❌ PUT /index.html -> 405
+- [x]	❌ GET /nonexistent.png -> 404
+- [x]	❌ PUT /index.html -> 405
 - [ ]	❌ POST /upload (non-JSON) -> 415
 - [ ]	❌ Host header mismatch -> 403
-- [ ]	❌ Missing Host header -> 400
-- [ ]	❌ Path traversal /../etc/passwd -> 403
+- [x]	❌ Missing Host header -> 400
+- [x]	❌ Path traversal /../etc/passwd -> 403
 - [ ]	✅ Handle 5+ concurrent downloads
 - [ ]	✅ Test large (>1MB) file transfer
 - [ ]	✅ Test queueing when thread pool is full

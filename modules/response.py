@@ -1,3 +1,5 @@
+from datetime import datetime
+
 class Response:
   def __init__(self) -> None:
     self.status: int = 200
@@ -8,7 +10,12 @@ class Response:
     }
 
   def generate(self) -> bytes:
+    DATE_TIME_FORMAT = "%a, %d %b %Y %H:%M:%S GMT"
+
     self.headers["Content-Length"] = str(len(self.body))
+    self.headers["Connection"] = "close"
+    self.headers["Server"] = "SimplePythonServer/0.1"
+    self.headers["Date"] = datetime.now().strftime(DATE_TIME_FORMAT)
 
     status_line = f"HTTP/1.1 {self.status} OK\r"
     body = self.body
