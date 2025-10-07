@@ -48,9 +48,9 @@
 - [x] Determine correct `Content-Type`:
   - [x] `.html` -> `text/html; charset=utf-8`
   - [x] `.txt`, `.png`, `.jpg`, `.jpeg` -> `application/octet-stream`
-- [ ] Add `Content-Disposition` for downloads
-- [ ] Return `415` for unsupported types
-- [ ] Return `404` if file not found
+- [x] Add `Content-Disposition` for downloads
+- [x] Return `415` for unsupported types
+- [x] Return `404` if file not found
 - [ ] Log GET request, file served, and response size
 
 ## 📤 POST Request Implementation

@@ -17,16 +17,28 @@ def index_handler(_: Request, response: Response) -> None:
 
 @index_router.add_handler("GET", "/:resource_file")
 def resource_handler(request: Request, response: Response) -> None:
-  if not file_exists(f"resources/{request.params['resource_file']}"):
+  resource_file = request.params["resource_file"]
+
+  if not file_exists(f"resources/{resource_file}"):
     response.status = 404
     response.body = b"404 Not Found\n"
     return
-  
-  file_path = f"resources/{request.params['resource_file']}"
+
+  file_path = f"resources/{resource_file}"
   mime_type = resolve_mime_type(file_path)
+  disposition = f'attachment; filename="{resource_file}"'
+
+  if mime_type and mime_type.startswith("text/html"):
+    disposition = "inline"
+
+  if not mime_type:
+    response.status = 415
+    response.body = b"415 Unsupported Media Type\n"
+    return
   
   response.status = 200
   response.headers["Content-Type"] = mime_type
+  response.headers["Content-Disposition"] = disposition
   response.body = read_file_b(file_path)
 
 @index_router.add_handler(missed=True)
