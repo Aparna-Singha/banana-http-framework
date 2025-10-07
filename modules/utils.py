@@ -1,5 +1,5 @@
-from mimetypes import guess_type
 from os.path import isfile
+from mimetypes import guess_type
 
 def file_exists(path: str) -> bool:
   return isfile(path)
