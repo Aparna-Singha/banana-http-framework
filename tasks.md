@@ -40,7 +40,9 @@
 
 ## 📄 GET Request Implementation
 - [x] Sanitize and canonicalize file path
-- [ ] Validate `Host` header matches server
+- [x] Validate `Host` header matches server
+  - [x] Return `400` if missing
+  - [x] Return `403` if mismatched
 - [x] Map `/` -> `index.html`
 - [x] Locate file inside `resources/` directory
 - [x] Determine correct `Content-Type`:
