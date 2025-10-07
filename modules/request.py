@@ -4,6 +4,7 @@ class Request:
   def __init__(self) -> None:
     self.method: str = ""
     self.path: list[str] = []
+    self.params: dict[str, str] = {}
     self.query: dict = {}
     self.body: str = ""
     self.headers: dict = {}
@@ -14,13 +15,21 @@ class Request:
 
     body = ""
     headers = {}
+
+    if lines[0] == "": return cls()
     method, endpoint, _ = lines[0].split(" ")
 
     if "?" not in endpoint:
       endpoint += "?"
     
     path_string, query_string = endpoint.split("?", 1)
-    path = path_string.split("/")
+
+    path = [""] + [
+      segment
+      for segment in path_string.split("/")
+      if segment != ""
+    ]
+
     query = {
       key: value
       for key, value in (

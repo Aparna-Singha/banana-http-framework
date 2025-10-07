@@ -39,7 +39,6 @@ class Processor:
     request.headers["Self-Host"] = addr[0]
     request.headers["Self-Port"] = str(addr[1])
 
-    request.path.pop(0)
     self.index_router.process(request, response)
 
     resp_data = response.generate()

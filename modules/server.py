@@ -13,6 +13,7 @@ Address = tuple[str, int]
 class Server:
   socket: Socket
   processor: Processor
+  address: Address
 
   def __init__(
     self,
@@ -20,6 +21,7 @@ class Server:
     address: Address = ("127.0.0.1", 8080)
   ) -> None:
     self.processor = processor
+    self.address = address
 
     self.socket = Socket(AF_INET, SOCK_STREAM)
     self.socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
@@ -36,7 +38,7 @@ class Server:
     conn.close()
   
   def serve(self) -> None:
-    print("Server started")
+    print(f"Serving: {self.address[0]}:{self.address[1]}")
     
     try:
       while True:
