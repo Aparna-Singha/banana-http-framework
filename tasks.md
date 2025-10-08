@@ -59,13 +59,13 @@
 - [x] Return `400` for invalid JSON
 - [x] Save file to `resources/uploads/upload_[timestamp]_[id].json`
 - [x] Return `201 Created` with JSON response:
-  ```json
-  {
-    "status": "success",
-    "message": "File created successfully",
-    "filepath": "/uploads/upload_YYYYMMDD_HHMMSS_id.json"
-  }
-  ```
+    ```json
+    {
+      "status": "success",
+      "message": "File created successfully",
+      "filepath": "/uploads/upload_YYYYMMDD_HHMMSS_id.json"
+    }
+    ```
 - [x]	Return 415 for non-JSON content
 - [ ]	Log POST request and created file path
 
@@ -120,11 +120,11 @@
 - [x]	✅ GET /logo.png -> Binary download
 - [x]	✅ GET /photo.jpg -> Binary download
 - [x]	✅ GET /sample.txt -> Binary download
-- [ ]	✅ POST /upload (valid JSON) -> File created
+- [x]	✅ POST /upload (valid JSON) -> File created
 - [x]	❌ GET /nonexistent.png -> 404
 - [x]	❌ PUT /index.html -> 405
-- [ ]	❌ POST /upload (non-JSON) -> 415
-- [ ]	❌ Host header mismatch -> 403
+- [x]	❌ POST /upload (non-JSON) -> 415
+- [x]	❌ Host header mismatch -> 403
 - [x]	❌ Missing Host header -> 400
 - [x]	❌ Path traversal /../etc/passwd -> 403
 - [ ]	✅ Handle 5+ concurrent downloads
@@ -133,14 +133,14 @@
 - [ ]	✅ Verify binary integrity (checksum)
 
 ## 📚 Documentation & Submission
-- [ ]	Write `README.md` with:
-  - [ ]	Setup & run instructions
-  - [ ]	Thread pool architecture
-  - [ ]	Binary handling explanation
-  - [ ]	Security features
-  - [ ]	Known limitations
-- [ ]	Add test files in `resources/`
-- [ ]	Push complete project to GitHub
-- [ ]	Verify directory structure
+- [x]	Write `README.md` with:
+  - [x]	Setup & run instructions
+  - [x]	Thread pool architecture
+  - [x]	Binary handling explanation
+  - [x]	Security features
+  - [x]	Known limitations
+- [x]	Add test files in `resources/`
+- [x]	Push complete project to GitHub
+- [x]	Verify directory structure
 - [ ]	Submit GitHub repo link before 10 Oct 2025
 
