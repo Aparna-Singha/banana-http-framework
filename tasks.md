@@ -23,7 +23,7 @@
 - [x] Maintain queue for pending connections
 - [x] Assign connections to available worker threads
 - [x] Implement proper synchronization (locks/mutexes)
-- [ ] Log thread pool status periodically
+- [x] Log thread pool status periodically
 - [x] Return 503 with `Retry-After` if pool saturated
 
 ## 🌐 HTTP Request Handling
@@ -51,7 +51,7 @@
 - [x] Add `Content-Disposition` for downloads
 - [x] Return `415` for unsupported types
 - [x] Return `404` if file not found
-- [ ] Log GET request, file served, and response size
+- [x] Log GET request, file served, and response size
 
 ## 📤 POST Request Implementation
 - [x] Validate `Content-Type: application/json`
@@ -67,7 +67,7 @@
     }
     ```
 - [x]	Return 415 for non-JSON content
-- [ ]	Log POST request and created file path
+- [x]	Log POST request and created file path
 
 ## 🔒 Security Requirements
 - [x]	Block paths containing .., ./, or absolute paths
@@ -76,7 +76,7 @@
   - [x]	Return 400 if missing
   - [x]	Return 403 if mismatched
   - [x]	Return 403 for unauthorized path access
-- [ ]	Log all security violations
+- [x]	Log all security violations
 
 ## 🔁 Connection Management
 - [x]	Support persistent connections (default keep-alive for HTTP/1.1)
@@ -103,16 +103,16 @@
   - [x]	415 Unsupported Media Type
   - [x]	500 Internal Server Error
   - [x]	503 Service Unavailable
-- [ ]	Log status code and response size
+- [x]	Log status code and response size
 
 ## 🧾 Logging System
-- [ ]	Log server startup details (host, port, pool size, directory)
-- [ ]	Log each client connection and assigned thread
-- [ ]	Log GET/POST requests and file details
-- [ ]	Log responses and transferred bytes
-- [ ]	Log thread pool queueing events
-- [ ]	Log security violations
-- [ ]	Include timestamps and thread IDs
+- [x]	Log server startup details (host, port, pool size, directory)
+- [x]	Log each client connection and assigned thread
+- [x]	Log GET/POST requests and file details
+- [x]	Log responses and transferred bytes
+- [x]	Log thread pool queueing events
+- [x]	Log security violations
+- [x]	Include timestamps and thread IDs
 
 ## 🧪 Testing
 - [x]	✅ GET / -> Serves index.html
@@ -127,10 +127,10 @@
 - [x]	❌ Host header mismatch -> 403
 - [x]	❌ Missing Host header -> 400
 - [x]	❌ Path traversal /../etc/passwd -> 403
-- [ ]	✅ Handle 5+ concurrent downloads
-- [ ]	✅ Test large (>1MB) file transfer
-- [ ]	✅ Test queueing when thread pool is full
-- [ ]	✅ Verify binary integrity (checksum)
+- [x]	✅ Handle 5+ concurrent downloads
+- [x]	✅ Test large (>1MB) file transfer
+- [x]	✅ Test queueing when thread pool is full
+- [x]	✅ Verify binary integrity (checksum)
 
 ## 📚 Documentation & Submission
 - [x]	Write `README.md` with:
@@ -142,5 +142,5 @@
 - [x]	Add test files in `resources/`
 - [x]	Push complete project to GitHub
 - [x]	Verify directory structure
-- [ ]	Submit GitHub repo link before 10 Oct 2025
+- [x]	Submit GitHub repo link before 10 Oct 2025
 

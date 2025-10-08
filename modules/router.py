@@ -1,3 +1,4 @@
+from modules.logger import Logger
 from modules.request import Request
 from modules.response import Response
 from modules.types import Handler, HandlerDecorator
@@ -5,16 +6,23 @@ from modules.types import Handler, HandlerDecorator
 class Router:
   path: str
   handlers: dict[str, Handler]
+  missed_handler: Handler | None
+  logger: Logger | None
 
   def __init__(
     self,
     path: str = "", *,
     handlers: dict[str, Handler] = {},
     missed_handler: Handler | None = None,
+    logger: Logger | None = None,
   ) -> None:
     self.path = path
     self.handlers = handlers
     self.missed_handler = missed_handler
+    self.logger = logger
+
+  def set_logger(self, logger: Logger) -> None:
+    self.logger = logger
 
   def handler_priority(self, handler_key: str) -> tuple[float, int]:
     _, path = handler_key.split(" ", 1)
@@ -94,7 +102,7 @@ class Router:
         return False
       
     request.params = params
-    self.handlers[handler_key](request, response)
+    self.handlers[handler_key](request, response, self.logger)
     return True
 
   def process(
@@ -108,5 +116,5 @@ class Router:
       ): return
 
     if self.missed_handler is not None:
-      self.missed_handler(request, response)
+      self.missed_handler(request, response, self.logger)
 

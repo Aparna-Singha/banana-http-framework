@@ -6,6 +6,7 @@ from socket import (
   SO_REUSEADDR,
 )
 
+from modules.logger import Logger
 from modules.processor import Processor
 from modules.response import Response
 from modules.thread_pool import ThreadPool
@@ -23,20 +24,27 @@ class Server:
     queue_size: int = 50,
     max_requests: int = 100,
     thread_pool: ThreadPool | None = None,
+    logger: Logger | None = None,
   ) -> None:
     self.processor = processor
     self.address = address
     self.max_requests = max_requests
     self.thread_pool = thread_pool
+    self.logger = logger
 
     self.socket = Socket(AF_INET, SOCK_STREAM)
     self.socket.setsockopt(SOL_SOCKET, SO_REUSEADDR, 1)
     self.socket.bind(address)
     self.socket.listen(queue_size)
 
+  def log(self, message: str) -> None:
+    if self.logger is None: return
+    self.logger.log(message)
+
   def close(self) -> None:
     self.socket.close()
-    print("Server closed")
+    if self.logger is None: return
+    self.logger.log("Server stopped")
   
   def accept(self) -> None:
     conn, addr = self.socket.accept()
@@ -61,7 +69,17 @@ class Server:
     conn.close()
   
   def serve(self) -> None:
-    print(f"Serving: {self.address[0]}:{self.address[1]}")
+    host, port = self.address
+    url = f"http://{host}:{port}"
+    thread_count = 0
+    
+    if self.thread_pool:
+      thread_count = self.thread_pool.max_size
+
+    self.log(f"HTTP Server started on {url}")
+    self.log(f"Thread pool size: {thread_count}")
+    self.log("Serving files from 'resources' directory")
+    self.log("Press Ctrl+C to stop the server")
 
     try:
       for _ in range(self.max_requests):
